@@ -1,14 +1,25 @@
 name: Check HESTIM grades
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */12 * * *"
+concurrency:
+  group: hestim-grades
+  cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests beautifulsoup4
-      - run: python grades.py
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          python grades.py
         env:
           HESTIM_USERNAME: ${{ secrets.HESTIM_USERNAME }}
           HESTIM_PASSWORD: ${{ secrets.HESTIM_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
