@@ -1,0 +1,18 @@
+name: Test Telegram
+on: workflow_dispatch
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a test message
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          : "${TOKEN:?Add TELEGRAM_BOT_TOKEN in repository secrets}"
+          : "${CHAT_ID:?Add TELEGRAM_CHAT_ID in repository secrets}"
+          curl --silent --show-error --fail --max-time 30 \
+            --data-urlencode "chat_id=$CHAT_ID" \
+            --data-urlencode 'text=HESTIM grade alerts are connected ✅' \
+            "https://api.telegram.org/bot$TOKEN/sendMessage" >/dev/null
