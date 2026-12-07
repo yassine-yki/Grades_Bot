@@ -3,18 +3,51 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 */4 * * *"
+    - cron: "17 2-22/4 * * *" # Backup two hours after each primary slot.
 concurrency:
   group: hestim-grades
   cancel-in-progress: false
 permissions:
+  actions: read
   contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: Skip if this window already had a successful grade check
+        id: recent
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # The primary windows start every four hours at minute 17 UTC.
+          now=$(date -u +%s)
+          window_start=$(( (now - 17 * 60) / 14400 * 14400 + 17 * 60 ))
+          since=$(date -u -d "@$window_start" +%FT%TZ)
+          run_ids=$(gh api --method GET --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/grades.yml/runs" \
+            -f branch="$GITHUB_REF_NAME" -f status=success -f created=">=$since" \
+            --jq '.workflow_runs[].id')
+          while IFS= read -r run_id && [[ -n "$run_id" ]]; do
+            successful_check=$(gh api --paginate \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100" \
+              --jq '.jobs[].steps[] | select(.name == "Run grade check" and .conclusion == "success") | .conclusion')
+            if [[ -n "$successful_check" ]]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Grades were already checked successfully in run $run_id."
+              break
+            fi
+          done <<< "$run_ids"
       - uses: actions/checkout@v4
+        if: steps.recent.outputs.skip != 'true'
+        with:
+          ref: ${{ github.ref }}
       - run: pip install requests beautifulsoup4
-      - run: |
+        if: steps.recent.outputs.skip != 'true'
+      - name: Run grade check
+        if: steps.recent.outputs.skip != 'true'
+        run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           python grades.py
