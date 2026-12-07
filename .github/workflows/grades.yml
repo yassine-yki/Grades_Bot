@@ -2,7 +2,7 @@ name: Check HESTIM grades
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */4 * * *"
 concurrency:
   group: hestim-grades
   cancel-in-progress: false
