@@ -8,6 +8,9 @@ The primary check is scheduled every four hours at 17 minutes past the hour in U
 
 | Started (UTC) | Finished (UTC) | Trigger | Workflow result | Attempt | Run | Portal check |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 06:58:43 | 2026-12-16 06:58:59 | Scheduled | Success | 1 | [49739533061](https://github.com/yassine-yki/curly-couscous/actions/runs/49739533061) | Success |
+| 2026-12-16 03:43:08 | 2026-12-16 03:43:24 | Scheduled | Success | 1 | [49712325284](https://github.com/yassine-yki/curly-couscous/actions/runs/49712325284) | Success |
+| 2026-12-15 23:41:14 | 2026-12-15 23:41:29 | Manual | Success | 1 | [49676184826](https://github.com/yassine-yki/curly-couscous/actions/runs/49676184826) | Success |
 | 2026-12-15 23:29:16 | 2026-12-15 23:29:32 | Manual | Success | 1 | [49674207015](https://github.com/yassine-yki/curly-couscous/actions/runs/49674207015) | Success |
 | 2026-12-15 13:58:06 | 2026-12-15 13:58:22 | Scheduled | Success | 1 | [49556988977](https://github.com/yassine-yki/curly-couscous/actions/runs/49556988977) | Success |
 | 2026-12-15 05:03:30 | 2026-12-15 05:03:42 | Scheduled | Success | 1 | [49467900322](https://github.com/yassine-yki/curly-couscous/actions/runs/49467900322) | Success |
@@ -43,6 +46,7 @@ The refresh is scheduled daily at 06:17 UTC.
 
 | Started (UTC) | Finished (UTC) | Trigger | Workflow result | Attempt | Run |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 02:15:35 | 2026-12-16 02:26:59 | Scheduled | Failure | 1 | [49699901726](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49699901726) |
 | 2026-12-15 01:29:34 | 2026-12-15 01:41:00 | Scheduled | Failure | 1 | [49438681413](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49438681413) |
 | 2026-12-13 21:26:02 | 2026-12-13 21:37:14 | Scheduled | Failure | 1 | [49165980580](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49165980580) |
 | 2026-12-12 22:02:27 | 2026-12-12 22:11:40 | Scheduled | Failure | 1 | [49031889831](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49031889831) |
