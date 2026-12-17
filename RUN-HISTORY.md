@@ -8,6 +8,11 @@ The primary check is scheduled every four hours at 17 minutes past the hour in U
 
 | Started (UTC) | Finished (UTC) | Trigger | Workflow result | Attempt | Run | Portal check |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-17 05:49:33 | 2026-12-17 05:49:47 | Scheduled | Success | 1 | [49986788533](https://github.com/yassine-yki/curly-couscous/actions/runs/49986788533) | Success |
+| 2026-12-17 02:27:52 | 2026-12-17 02:28:09 | Scheduled | Success | 1 | [49959482492](https://github.com/yassine-yki/curly-couscous/actions/runs/49959482492) | Success |
+| 2026-12-16 23:02:53 | 2026-12-16 23:03:04 | Scheduled | Success | 1 | [49927303298](https://github.com/yassine-yki/curly-couscous/actions/runs/49927303298) | Success |
+| 2026-12-16 19:55:40 | 2026-12-16 19:55:51 | Scheduled | Success | 1 | [49890448346](https://github.com/yassine-yki/curly-couscous/actions/runs/49890448346) | Success |
+| 2026-12-16 15:22:48 | 2026-12-16 15:23:05 | Scheduled | Success | 1 | [49831833917](https://github.com/yassine-yki/curly-couscous/actions/runs/49831833917) | Success |
 | 2026-12-16 06:58:43 | 2026-12-16 06:58:59 | Scheduled | Success | 1 | [49739533061](https://github.com/yassine-yki/curly-couscous/actions/runs/49739533061) | Success |
 | 2026-12-16 03:43:08 | 2026-12-16 03:43:24 | Scheduled | Success | 1 | [49712325284](https://github.com/yassine-yki/curly-couscous/actions/runs/49712325284) | Success |
 | 2026-12-15 23:41:14 | 2026-12-15 23:41:29 | Manual | Success | 1 | [49676184826](https://github.com/yassine-yki/curly-couscous/actions/runs/49676184826) | Success |
@@ -46,6 +51,7 @@ The refresh is scheduled daily at 06:17 UTC.
 
 | Started (UTC) | Finished (UTC) | Trigger | Workflow result | Attempt | Run |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 17:08:32 | 2026-12-16 17:18:15 | Scheduled | Failure | 1 | [49855175703](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49855175703) |
 | 2026-12-16 02:15:35 | 2026-12-16 02:26:59 | Scheduled | Failure | 1 | [49699901726](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49699901726) |
 | 2026-12-15 01:29:34 | 2026-12-15 01:41:00 | Scheduled | Failure | 1 | [49438681413](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49438681413) |
 | 2026-12-13 21:26:02 | 2026-12-13 21:37:14 | Scheduled | Failure | 1 | [49165980580](https://github.com/yassine-yki/VIrtus_mainrepo/actions/runs/49165980580) |
